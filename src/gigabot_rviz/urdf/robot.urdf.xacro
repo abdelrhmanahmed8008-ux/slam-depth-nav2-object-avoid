@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  robot.urdf.xacro
+  =================
+  Top-level robot description: AMR base + 3 LiDARs + 4 stereo cameras.
+
+  Stereo cameras (4 × true stereo pair, 60 mm baseline):
+    front_left   — x=+0.50  y=+0.20  z=0.45  yaw=0
+    front_right  — x=+0.50  y=-0.20  z=0.45  yaw=0
+    back_left    — x=-0.50  y=+0.20  z=0.45  yaw=π
+    back_right   — x=-0.50  y=-0.20  z=0.45  yaw=π
+
+  LiDARs (3, defined in amr.urdf.xacro → laser.urdf.xacro):
+    horizontal_front_hokuyo        front-left  ~259° sweep
+    horizontal_front_right_hokuyo  front-right ~259° sweep
+    horizontal_rear_hokuyo         rear        180°  sweep
+-->
+<robot name="mobile_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ── Sub-components ────────────────────────────────────────────────── -->
+  <!-- AMR base: chassis + wheels + 3 LiDARs + IMU + Ignition drive plugins -->
+  <xacro:include filename="$(find gigabot_rviz)/urdf/amr/amr.urdf.xacro"/>
+
+  <!-- True stereo camera macro -->
+  <xacro:include filename="$(find gigabot_rviz)/urdf/camera_macro_urdf.xacro"/>
+
+  <!-- ================================================================
+       Stereo cameras — 4 sides, true stereo pair (left + right lens)
+       Each call instantiates 2 links, 4 joints, 2 Gazebo sensors.
+       baseline = 0.06 m (60 mm) for all four.
+       z=0.45 m keeps cameras above the robot body.
+       ================================================================ -->
+
+  <!-- Front — looking forward (+X) -->
+  <xacro:gigabot_stereo_camera
+    prefix="front_left"
+    parent="base_link"
+    x="0.50"  y=" 0.20"  z="0.45"
+    roll="0"  pitch="0"  yaw="0"
+    baseline="0.06"/>
+
+  <xacro:gigabot_stereo_camera
+    prefix="front_right"
+    parent="base_link"
+    x="0.50"  y="-0.20"  z="0.45"
+    roll="0"  pitch="0"  yaw="0"
+    baseline="0.06"/>
+
+  <!-- Rear — looking backward (-X), yaw=π -->
+  <xacro:gigabot_stereo_camera
+    prefix="back_left"
+    parent="base_link"
+    x="-0.50"  y=" 0.20"  z="0.45"
+    roll="0"   pitch="0"  yaw="${pi}"
+    baseline="0.06"/>
+
+  <xacro:gigabot_stereo_camera
+    prefix="back_right"
+    parent="base_link"
+    x="-0.50"  y="-0.20"  z="0.45"
+    roll="0"   pitch="0"  yaw="${pi}"
+    baseline="0.06"/>
+
+</robot>

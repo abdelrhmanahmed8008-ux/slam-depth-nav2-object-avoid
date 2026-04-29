@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="engine" value="$(arg gazebo_engine)"/>
+
+  <xacro:macro name="imu_sensor" params="name parent_link x y z roll pitch yaw">
+    <link name="${name}_frame"/>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="${parent_link}"/>
+      <child  link="${name}_frame"/>
+      <origin xyz="${x} ${y} ${z}" rpy="${roll} ${pitch} ${yaw}"/>
+    </joint>
+
+    <gazebo reference="${name}_frame">
+      <sensor name="${name}_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <visualize>true</visualize>
+        <topic>${name}</topic>
+
+        <xacro:if value="${engine == 'classic'}">
+          <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+            <ros>
+              <remapping>~/out:=${name}</remapping>
+            </ros>
+          </plugin>
+        </xacro:if>
+
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- IMU mounted at the robot centre, flush with the base -->
+  <xacro:imu_sensor
+    name="imu"
+    parent_link="base_link"
+    x="0" y="0" z="0"
+    roll="0" pitch="0" yaw="0"/>
+
+</robot>

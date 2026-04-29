@@ -1,0 +1,913 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 78
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /LiDAR Raw Scans1
+        - /LiDAR Point Clouds1
+        - /Stereo Depth Colormaps1
+        - /Stereo Point Clouds1
+        - /Unified Fusion Cloud1
+        - /Obstacle Detection1
+        - /Robot1
+      Splitter Ratio: 0.5
+    Tree Height: 700
+  - Class: rviz_common/Selection
+    Name: Selection
+  - Class: rviz_common/Tool Properties
+    Expanded:
+      - /2D Goal Pose1
+      - /Publish Point1
+    Name: Tool Properties
+    Splitter Ratio: 0.588679
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+
+Visualization Manager:
+  Class: ""
+  Displays:
+    # ─── 0. Global Settings ───────────────────────────────────────────────
+    - Class: rviz_default_plugins/Grid
+      Alpha: 0.5
+      Cell Size: 0.5
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+
+    # ─── 1. Robot Model ──────────────────────────────────────────────────
+    - Class: rviz_default_plugins/RobotModel
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: true
+        Link Tree Style: ""
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: RobotModel
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+
+    # ─── 2. TF Display ────────────────────────────────────────────────────
+    - Class: rviz_default_plugins/TF
+      All Enabled: true
+      Enabled: false
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        base_link:
+          Value: true
+        front_left_camera_link:
+          Value: true
+        front_left_camera_link_optical:
+          Value: true
+        front_right_camera_link:
+          Value: true
+        front_right_camera_link_optical:
+          Value: true
+        back_left_camera_link:
+          Value: true
+        back_left_camera_link_optical:
+          Value: true
+        back_right_camera_link:
+          Value: true
+        back_right_camera_link_optical:
+          Value: true
+      Marker Scale: 0.5
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Tree Style: YaML
+
+    # ─── GROUP 1: LiDAR Raw Scans (3×LaserScan) ──────────────────────────
+    - Class: rviz_common/Group
+      Enabled: true
+      Name: "LiDAR Raw Scans"
+      Displays:
+        - Class: rviz_default_plugins/LaserScan
+          Alpha: 0.5
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: true
+          Axis: Z
+          Channel Name: intensity
+          Class: rviz_default_plugins/LaserScan
+          Color: 0; 255; 255
+          Color Transformer: FlatColor
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Max Intensity: 4096
+          Min Color: 0; 0; 0
+          Min Intensity: 0
+          Name: Front LiDAR Scan
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 3
+          Size (m): 0.05
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_scan
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+
+        - Class: rviz_default_plugins/LaserScan
+          Alpha: 0.5
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: true
+          Axis: Z
+          Channel Name: intensity
+          Color: 0; 255; 255
+          Color Transformer: FlatColor
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Max Intensity: 4096
+          Min Color: 0; 0; 0
+          Min Intensity: 0
+          Name: Front-Right LiDAR Scan
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 3
+          Size (m): 0.05
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_right_scan
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+
+        - Class: rviz_default_plugins/LaserScan
+          Alpha: 0.5
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: true
+          Axis: Z
+          Channel Name: intensity
+          Color: 0; 255; 255
+          Color Transformer: FlatColor
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Max Intensity: 4096
+          Min Color: 0; 0; 0
+          Min Intensity: 0
+          Name: Rear LiDAR Scan
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 3
+          Size (m): 0.05
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /rear_scan
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+
+    # ─── GROUP 2: LiDAR Point Clouds (processed) ────────────────────────────
+    - Class: rviz_common/Group
+      Enabled: false
+      Name: "LiDAR Point Clouds"
+      Displays:
+        - Class: rviz_default_plugins/PointCloud2
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: false
+          Axis: Z
+          Class: rviz_default_plugins/PointCloud2
+          Color: 255; 255; 255
+          Color Transformer: AxisColor
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 0; 0
+          Max Intensity: 4096
+          Min Color: 0; 0; 255
+          Min Intensity: 0
+          Name: Front LiDAR Points
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 4
+          Size (m): 0.04
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_lidar/scan/points
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+
+        - Class: rviz_default_plugins/PointCloud2
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: false
+          Axis: Z
+          Color: 255; 255; 255
+          Color Transformer: AxisColor
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 0; 0
+          Max Intensity: 4096
+          Min Color: 0; 0; 255
+          Min Intensity: 0
+          Name: Front-Right LiDAR Points
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 4
+          Size (m): 0.04
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_right_lidar/scan/points
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+
+        - Class: rviz_default_plugins/PointCloud2
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: false
+          Axis: Z
+          Color: 255; 255; 255
+          Color Transformer: AxisColor
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 0; 0
+          Max Intensity: 4096
+          Min Color: 0; 0; 255
+          Min Intensity: 0
+          Name: Rear LiDAR Points
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 4
+          Size (m): 0.04
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /rear_lidar/scan/points
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+
+    # ─── GROUP 3: Stereo Depth Colormaps (4×Image) ────────────────────────
+    - Class: rviz_common/Group
+      Enabled: true
+      Name: "Stereo Depth Colormaps"
+      Displays:
+        - Class: rviz_default_plugins/Image
+          Class: rviz_default_plugins/Image
+          Enabled: true
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Front-Left Depth
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_left/depth/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: true
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Front-Right Depth
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_right/depth/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: true
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Back-Left Depth
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /back_left/depth/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: true
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Back-Right Depth
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /back_right/depth/image_raw
+          Unreliable: false
+          Value: true
+
+    # ─── GROUP 4: Stereo Point Clouds (4×PointCloud2) ─────────────────────
+    - Class: rviz_common/Group
+      Enabled: true
+      Name: "Stereo Point Clouds"
+      Displays:
+        - Class: rviz_default_plugins/PointCloud2
+          Alpha: 1.0
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: false
+          Axis: Z
+          Color: 255; 255; 255
+          Color Transformer: RGB
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Max Intensity: 4096
+          Min Color: 0; 0; 0
+          Min Intensity: 0
+          Name: Front-Left Stereo
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 4
+          Size (m): 0.04
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_left/depth/points
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: false
+          Value: true
+
+        - Class: rviz_default_plugins/PointCloud2
+          Alpha: 1.0
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: false
+          Axis: Z
+          Color: 255; 255; 255
+          Color Transformer: RGB
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Max Intensity: 4096
+          Min Color: 0; 0; 0
+          Min Intensity: 0
+          Name: Front-Right Stereo
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 4
+          Size (m): 0.04
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_right/depth/points
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: false
+          Value: true
+
+        - Class: rviz_default_plugins/PointCloud2
+          Alpha: 1.0
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: false
+          Axis: Z
+          Color: 255; 255; 255
+          Color Transformer: RGB
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Max Intensity: 4096
+          Min Color: 0; 0; 0
+          Min Intensity: 0
+          Name: Back-Left Stereo
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 4
+          Size (m): 0.04
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /back_left/depth/points
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: false
+          Value: true
+
+        - Class: rviz_default_plugins/PointCloud2
+          Alpha: 1.0
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: false
+          Axis: Z
+          Color: 255; 255; 255
+          Color Transformer: RGB
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Max Intensity: 4096
+          Min Color: 0; 0; 0
+          Min Intensity: 0
+          Name: Back-Right Stereo
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 4
+          Size (m): 0.04
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /back_right/depth/points
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: false
+          Value: true
+
+    # ─── GROUP 5: Unified Fusion Cloud ──────────────────────────────────
+    - Class: rviz_common/Group
+      Enabled: true
+      Name: "Unified Fusion Cloud"
+      Displays:
+        - Class: rviz_default_plugins/PointCloud2
+          Alpha: 1.0
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: false
+          Axis: Z
+          Color: 255; 255; 255
+          Color Transformer: AxisColor
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 0; 0
+          Max Intensity: 4096
+          Min Color: 0; 0; 255
+          Min Intensity: 0
+          Name: Unified Cloud
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 3
+          Size (m): 0.02
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /unified_cloud
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+
+    # ─── GROUP 6: Obstacle Detection (Markers + Virtual Scan) ──────────────
+    - Class: rviz_common/Group
+      Enabled: true
+      Name: "Obstacle Detection"
+      Displays:
+        - Class: rviz_default_plugins/MarkerArray
+          Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Marker Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /obstacles/markers
+          Name: Obstacle Boxes
+          Namespaces: {}
+          Queue Size: 1
+          Value: true
+
+        - Class: rviz_default_plugins/LaserScan
+          Alpha: 1.0
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds: true
+          Axis: Z
+          Channel Name: intensity
+          Color: 255; 255; 0
+          Color Transformer: Intensity
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 0
+          Max Intensity: 4096
+          Min Color: 255; 255; 0
+          Min Intensity: 0
+          Name: Virtual Scan
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 5
+          Size (m): 0.05
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /virtual_scan
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: false
+          Value: true
+
+    # ─── GROUP 7: Robot ──────────────────────────────────────────────────
+    - Class: rviz_common/Group
+      Enabled: true
+      Name: "Robot"
+      Displays:
+        - Class: rviz_default_plugins/RobotModel
+          Description Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /robot_description
+          Enabled: true
+          Links:
+            All Links Enabled: true
+            Expand Joint Details: false
+            Expand Link Details: false
+            Expand Tree: true
+            Link Tree Style: ""
+          Mass Properties:
+            Inertia: false
+            Mass: false
+          Name: RobotModel
+          TF Prefix: ""
+          Update Interval: 0
+          Visual Enabled: true
+          Value: true
+
+    # ─── GROUP 8: Camera Raw Images (disabled by default) ──────────────────
+    - Class: rviz_common/Group
+      Enabled: true
+      Name: "Camera Raw Images"
+      Displays:
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Front-Left Left
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_left/left/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Front-Left Right
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_left/right/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Front-Right Left
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_right/left/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Front-Right Right
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /front_right/right/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Back-Left Left
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /back_left/left/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Back-Left Right
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /back_left/right/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Back-Right Left
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /back_right/left/image_raw
+          Unreliable: false
+          Value: true
+
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: Back-Right Right
+          Normalize Range: true
+          Queue Size: 2
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /back_right/right/image_raw
+          Unreliable: false
+          Value: true
+
+    - Children: []
+      Class: rviz_common/Group
+      Enabled: true
+      Name: Avoidance Debug
+      Enabled: true
+      Children:
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Marker Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /avoidance/debug
+          Name: VFF_Forces
+          Namespaces: {}
+          Queue Size: 1
+          Value: true
+
+        - Class: rviz_default_plugins/LaserScan
+          Enabled: true
+          Invert Rainbow: false
+          Max Color:
+            A: 1
+            B: 1
+            G: 1
+            R: 1
+          Max Intensity: 0
+          Min Color:
+            A: 1
+            B: 0
+            G: 0
+            R: 1
+          Min Intensity: 0
+          Name: Virtual_Scan
+          Position Transformer: XYZ
+          Queue Size: 1
+          Selectable: true
+          Size (Pixels): 3
+          Size (m): 0.06
+          Style: Points
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Best Effort
+            Value: /virtual_scan
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+
+  Enabled: true
+  Global Options:
+    Background Color: '48; 48; 48'
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+      Class: rviz_default_plugins/Measure
+    - Class: rviz_default_plugins/PublishPoint
+      Single click publishing: true
+      Topic: /clicked_point
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 5.0
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.06
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 0.785398
+      Target Frame: base_link
+      Value: Orbit (rviz)
+      Yaw: 0.785398
+    Saved Views: {}
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1056
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd00000004000000000000015600000384fc0200000009fb0000001200530065006c0065006300740069006f006e00000001500000009a0000005c00fffffffb0000001e0054006f006f006c0050007200 6f0070006500720074006900650073QLDockWidgetTreeWidget000000000000015600000166000000000000012a000003d6fc020000000bfb000000100049006d00610067006500000000000000c60000000000000000fb000000100049006d00610067006500000000000000c60000000000000000fb000000100049006d00610067006500000000000000c60000000000000000fb000000100049006d00610067006500000000000000c60000000000000000fb000000100049006d00610067006500000000000000c60000000000000000fb000000100049006d006100670065000000000000009a0000000000000000fb000000100049006d006100670065000000000000016a0000011100fffffffb0000001200530065006c0065006300740069006f006e010000024a000001f00000005c00fffffffb0000002e0043006f006d00700061007300730050006100690072006400570069006400670065007400500061006e0065006c0101000430000001f6000000000000000000000400000384000000f6fc02000001fb0000000e0044006900730070006c0061007900730100000000000003840000010f00ffffff000003840000000000000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00720061007200
+  Views:
+    collapsed: false
+  Width: 1920
+  X: 0
+  Y: 0

@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<!--
+  amr/wheels.urdf.xacro
+  ======================
+  Wheel layout:
+    Caster (omni) wheels  4 corner-mounted, fixed joints, very low friction
+      front_right  ( 0.36, -0.30)
+      front_left   ( 0.36,  0.30)
+      back_right   (-0.36, -0.30)
+      back_left    (-0.36,  0.30)
+
+    Drive wheels  2 centre-mounted, continuous joints, high friction
+      left   y= 0.265  z=0.07
+      right  y=-0.265  z=0.07
+
+  Requires properties defined in amr.urdf.xacro:
+    wheel_radius, drivewheel_radius, drivewheel_length
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ================================================================
+       Macro: caster_wheel
+         prefix  unique name suffix
+         x, y    position relative to body_link (z is fixed)
+       ================================================================ -->
+  <xacro:macro name="caster_wheel" params="prefix x y">
+
+    <link name="omniwheel_${prefix}">
+      <visual>
+        <geometry>
+          <mesh filename="$(find gigabot_rviz)/meshes/amr/omniwheel.dae" scale="1 1 1"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0"/>
+        <geometry>
+          <sphere radius="${wheel_radius}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0"/>
+        <mass value="3.0"/>
+        <inertia ixx="0.01" ixy="0" ixz="0"
+                             iyy="0.01" iyz="0"
+                                         izz="0.01"/>
+      </inertial>
+    </link>
+
+    <!-- Very low friction  omnidirectional caster behaviour -->
+    <gazebo reference="omniwheel_${prefix}">
+      <mu1>0.01</mu1>
+      <mu2>0.01</mu2>
+      <kp>1e5</kp>
+      <kd>1.0</kd>
+      <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <joint name="omniwheel_${prefix}_joint" type="fixed">
+      <parent link="body_link"/>
+      <child  link="omniwheel_${prefix}"/>
+      <origin xyz="${x} ${y} 0.0801" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+
+  <!-- ================================================================
+       Macro: drive_wheel
+         prefix  "left" or "right"
+         y       lateral offset from body centre
+         z       vertical offset from body centre
+       ================================================================ -->
+  <xacro:macro name="drive_wheel" params="prefix y z">
+
+    <link name="drivewheel_${prefix}">
+      <visual>
+        <geometry>
+          <mesh filename="$(find gigabot_rviz)/meshes/amr/drivewheel.dae" scale="1 1 1"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5707963267948966 0 0"/>
+        <geometry>
+          <cylinder length="${drivewheel_length}" radius="${drivewheel_radius}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="1.5707963267948966 0 0"/>
+        <mass value="5.0"/>
+        <inertia ixx="0.02" ixy="0" ixz="0"
+                             iyy="0.02" iyz="0"
+                                         izz="0.03"/>
+      </inertial>
+    </link>
+
+    <!-- High friction  positive traction -->
+    <gazebo reference="drivewheel_${prefix}">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+      <kp>1e6</kp>
+      <kd>100.0</kd>
+      <material>Gazebo/DarkGrey</material>
+    </gazebo>
+
+    <joint name="drivewheel_${prefix}_joint" type="continuous">
+      <parent link="body_link"/>
+      <child  link="drivewheel_${prefix}"/>
+      <origin xyz="0 ${y} ${z}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="50" velocity="10"/>
+      <dynamics damping="0.1" friction="0.1"/>
+    </joint>
+
+  </xacro:macro>
+
+  <!-- ================================================================
+       Instantiation
+       ================================================================ -->
+  <xacro:caster_wheel prefix="front_right" x=" 0.36" y="-0.3"/>
+  <xacro:caster_wheel prefix="front_left"  x=" 0.36" y=" 0.3"/>
+  <xacro:caster_wheel prefix="back_right"  x="-0.36" y="-0.3"/>
+  <xacro:caster_wheel prefix="back_left"   x="-0.36" y=" 0.3"/>
+
+  <xacro:drive_wheel prefix="left"  y=" 0.265" z="0.07"/>
+  <xacro:drive_wheel prefix="right" y="-0.265" z="0.07"/>
+
+</robot>

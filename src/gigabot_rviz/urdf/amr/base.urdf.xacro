@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!--
+  amr/base.urdf.xacro
+  ====================
+  AMR chassis links:
+    base_link       dummy root (no inertia, satisfies KDL parser)
+    body_link       physical chassis with mesh, collision, inertia
+    base_footprint  ground-plane reference frame
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Dummy root link. Provide a small inertial so Gazebo treats the model
+       as a dynamic body when spawned. Previously this had no inertial which
+       could cause the model to remain static/hovering in Gazebo. -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="40.0"/>
+      <inertia ixx="0.5" ixy="0" ixz="0" iyy="0.5" iyz="0" izz="0.5"/>
+    </inertial>
+  </link>
+
+  <!-- Physical chassis -->
+  <link name="body_link">
+    <visual>
+      <geometry>
+        <mesh filename="$(find gigabot_rviz)/meshes/amr/cover.dae" scale="1 1 1"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.27" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.8 0.6 0.385"/>
+      </geometry>
+    </collision>
+    
+        <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="40.0"/>
+      <inertia ixx="0.5" ixy="0" ixz="0" iyy="0.5" iyz="0" izz="0.5"/>
+    </inertial>
+
+        <!-- Inertial moved to `base_link` so the model has a proper root inertia
+          for physics engines. Replace with measured values when available. -->
+  </link>
+
+  <joint name="base_link_to_body_joint" type="fixed">
+    <parent link="base_link"/>
+    <child  link="body_link"/>
+    <origin xyz="0 0 0.0" rpy="0 0 0"/>
+  </joint>
+
+</robot>

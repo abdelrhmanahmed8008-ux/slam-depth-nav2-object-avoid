@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="whamr10-v1">
+
+  <xacro:property name="wheel_radius"       value="0.08"/>
+  <xacro:property name="drivewheel_radius"  value="0.07"/>
+  <xacro:property name="drivewheel_length"  value="0.045"/>
+  <xacro:property name="drivewheel_track"   value="0.53"/>
+
+  <xacro:arg name="front_rx"        default="0.0"/>
+  <xacro:arg name="front_ry"        default="0"/>
+  <xacro:arg name="front_rz"        default="0.6108652381980153"/>
+  <xacro:arg name="front_x"         default="0.43"/>
+  <xacro:arg name="front_y"         default="0.28"/>
+  <xacro:arg name="front_z"         default="0.80"/>
+  <xacro:arg name="front_min_angle" default="-2.2689280275926285"/>
+  <xacro:arg name="front_max_angle" default=" 2.2689280275926285"/>
+
+  <xacro:arg name="front_right_rx"        default="0.0"/>
+  <xacro:arg name="front_right_ry"        default="0"/>
+  <xacro:arg name="front_right_rz"        default="-0.6108652381980153"/>
+  <xacro:arg name="front_right_x"         default="0.43"/>
+  <xacro:arg name="front_right_y"         default="-0.28"/>
+  <xacro:arg name="front_right_z"         default="0.80"/>
+  <xacro:arg name="front_right_min_angle" default="-2.2689280275926285"/>
+  <xacro:arg name="front_right_max_angle" default=" 2.2689280275926285"/>
+
+  <xacro:arg name="rear_rx"        default="0.0"/>
+  <xacro:arg name="rear_ry"        default="0"/>
+  <xacro:arg name="rear_rz"        default="3.141592653589793"/>
+  <xacro:arg name="rear_x"         default="-0.43"/>
+  <xacro:arg name="rear_y"         default="0"/>
+  <xacro:arg name="rear_z"         default="0.80"/>
+  <xacro:arg name="rear_min_angle" default="-1.5707963267948966"/>
+  <xacro:arg name="rear_max_angle" default=" 1.5707963267948966"/>
+
+  <xacro:arg name="gazebo_engine" default="classic"/>
+  <xacro:property name="engine" value="$(arg gazebo_engine)"/>
+
+  <xacro:include filename="$(find gigabot_rviz)/urdf/amr/base.urdf.xacro"/>
+  <xacro:include filename="$(find gigabot_rviz)/urdf/amr/wheels.urdf.xacro"/>
+  <xacro:include filename="$(find gigabot_rviz)/urdf/amr/laser.urdf.xacro"/>
+  <xacro:include filename="$(find gigabot_rviz)/urdf/amr/extra_sensors.urdf.xacro"/>
+  
+  <xacro:if value="${engine == 'classic'}">
+    <xacro:include filename="$(find gigabot_rviz)/urdf/amr/gazebo_plugins.urdf.xacro"/>
+  </xacro:if>
+
+  <xacro:if value="${engine == 'ignition'}">
+    <xacro:include filename="$(find gigabot_rviz)/urdf/amr/ign_plugins.urdf.xacro"/>
+  </xacro:if>
+
+</robot>

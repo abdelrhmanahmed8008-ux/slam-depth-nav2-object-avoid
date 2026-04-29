@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="engine" value="$(arg gazebo_engine)"/>
+
+  <xacro:macro name="laser_sensor"
+               params="name ros_topic parent_link x y z roll pitch yaw min_angle max_angle">
+
+    <link name="laser_${name}_link">
+      <visual>
+        <origin xyz="0 0 0"/>
+        <geometry>
+          <cylinder length="0.05" radius="0.03"/>
+        </geometry>
+        <material name="orange">
+          <color rgba="1 0.5 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0"/>
+        <geometry>
+          <cylinder length="0.05" radius="0.03"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.1"/>
+        <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+      </inertial>
+    </link>
+
+    <joint name="laser_${name}_joint" type="fixed">
+      <parent link="${parent_link}"/>
+      <child  link="laser_${name}_link"/>
+      <origin xyz="${x} ${y} ${z}" rpy="${roll} ${pitch} ${yaw}"/>
+    </joint>
+
+    <gazebo reference="laser_${name}_link">
+      <material>Gazebo/Orange</material>
+
+      <xacro:if value="${engine == 'classic'}">
+        <sensor name="${name}_sensor" type="ray">
+          <pose>0 0 0 0 0 0</pose>
+          <update_rate>5</update_rate>
+          <visualize>true</visualize>
+          <always_on>1</always_on>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>${min_angle}</min_angle>
+                <max_angle>${max_angle}</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.10</min>
+              <max>30.0</max>
+              <resolution>0.01</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0.0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </ray>
+          <plugin name="gazebo_ros_ray_sensor_${name}" filename="libgazebo_ros_ray_sensor.so">
+            <ros>
+              <remapping>~/out:=${ros_topic}</remapping>
+            </ros>
+            <output_type>sensor_msgs/LaserScan</output_type>
+            <frame_name>laser_${name}_link</frame_name>
+          </plugin>
+        </sensor>
+      </xacro:if>
+
+      <xacro:if value="${engine == 'ignition'}">
+        <sensor name="${name}_sensor" type="gpu_lidar">
+          <topic>${ros_topic}</topic>
+          <pose>0 0 0 0 0 0</pose>
+          <update_rate>5</update_rate>
+          <visualize>true</visualize>
+          <always_on>1</always_on>
+          <ignition_frame_id>laser_${name}_link</ignition_frame_id>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>${min_angle}</min_angle>
+                <max_angle>${max_angle}</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.10</min>
+              <max>30.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </lidar>
+        </sensor>
+      </xacro:if>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Instantiation with FIXED TOPICS for RViz Alignment -->
+  <xacro:laser_sensor
+    name="horizontal_front_hokuyo"
+    ros_topic="/lidar/front/scan"
+    parent_link="base_link"
+    x="$(arg front_x)" y="$(arg front_y)" z="$(arg front_z)"
+    roll="$(arg front_rx)" pitch="$(arg front_ry)" yaw="$(arg front_rz)"
+    min_angle="$(arg front_min_angle)" max_angle="$(arg front_max_angle)"/>
+
+  <xacro:laser_sensor
+    name="horizontal_front_right_hokuyo"
+    ros_topic="/lidar/front_right/scan"
+    parent_link="base_link"
+    x="$(arg front_right_x)" y="$(arg front_right_y)" z="$(arg front_right_z)"
+    roll="$(arg front_right_rx)"    pitch="$(arg front_right_ry)"   yaw="$(arg front_right_rz)"
+    min_angle="$(arg front_right_min_angle)" max_angle="$(arg front_right_max_angle)"/>
+
+  <xacro:laser_sensor
+    name="horizontal_rear_hokuyo"
+    ros_topic="/lidar/rear/scan"
+    parent_link="base_link"
+    x="$(arg rear_x)"         y="$(arg rear_y)"         z="$(arg rear_z)"
+    roll="$(arg rear_rx)"     pitch="$(arg rear_ry)"    yaw="$(arg rear_rz)"
+    min_angle="$(arg rear_min_angle)" max_angle="$(arg rear_max_angle)"/>
+
+</robot>
