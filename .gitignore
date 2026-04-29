@@ -4,3 +4,8 @@ log/
 __pycache__/
 *.pyc
 *.egg-info/
+*.obj
+*.mtl
+*.dae
+*.sdf
+*.world
